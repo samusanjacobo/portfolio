@@ -3,6 +3,7 @@
 Para añadir una foto:
   1. Copia el original en img/live, img/orchestra, img/street o img/match.
   2. Añade una línea en tools/fotos.json (el orden de la lista es el orden en la web).
+     "alt" y "alt_es" -> qué se ve en la foto, en inglés y en español
      "wide": true  -> ocupa dos columnas
      "side": "left" / "right" -> usa solo media imagen, para dípticos de dos verticales
      "video": "video/match/clip1.mp4" -> clip mudo en bucle; "src" es su fotograma de portada
@@ -77,7 +78,7 @@ def main():
             f'      <a class="ph{" wide" if wide else ""}" href="{big}" data-album="{it["album"]}" data-name="{NAMES[it["album"]]}"{video}'
             f' style="--r:{w / h:.4f};--tone:{tone}">'
             f'<img src="{first}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" loading="lazy" decoding="async"'
-            f' alt="{html.escape(it["alt"], quote=True)}">{'<span class="clip">Clip</span>' if video else ""}</a>')
+            f' alt="{html.escape(it["alt"], quote=True)}" data-es="{html.escape(it.get("alt_es", it["alt"]), quote=True)}">{'<span class="clip">Clip</span>' if video else ""}</a>')
         print(it["id"], w, h, tone)
     page = ROOT / "index.html"
     text = page.read_text("utf-8")

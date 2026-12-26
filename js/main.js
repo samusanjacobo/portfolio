@@ -1,6 +1,10 @@
 // Contador de visitas. Los datos se ven en https://samusanjacobo.goatcounter.com
 const GOATCOUNTER = 'samusanjacobo';
 
+// Formulario de contacto: los mensajes llegan al correo por https://web3forms.com
+// Esta clave es pública, no es una contraseña. Si se deja vacía, el formulario abre el correo del visitante.
+const WEB3FORMS = '13da05ba-16c1-494f-a340-c87fb6d3697f';
+
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,6 +16,40 @@ const RED = '#c42a17';
 const rubber = (d, max) => Math.sign(d) * max * (1 - Math.exp(-Math.abs(d) / max));
 
 $('year').textContent = new Date().getFullYear();
+
+/* ── Inglés / español ── */
+const t = en => root.lang === 'es' && ES[en] || en;
+const words = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode, en = node.data.trim();
+  if (ES[en]) words.push(() => { node.data = node.data.replace(node.data.trim(), () => t(en)); });
+}
+document.querySelectorAll('[aria-label]').forEach(el => {
+  const en = el.getAttribute('aria-label');
+  words.push(() => el.setAttribute('aria-label', t(en)));
+});
+document.querySelectorAll('img[data-es]').forEach(im => {
+  const en = im.alt;
+  words.push(() => { im.alt = root.lang === 'es' ? im.dataset.es : en; });
+});
+document.querySelectorAll('.cta').forEach(a => {
+  const to = a.href.split('?')[0];
+  words.push(() => { a.href = `${to}?subject=${encodeURIComponent(t('Photo or video project'))}`; });
+});
+const enTitle = document.title, meta = document.querySelector('meta[name=description]'), enMeta = meta.content;
+words.push(() => { document.title = t(enTitle); meta.content = t(enMeta); });
+function setLang(lang) {
+  root.lang = lang;
+  words.forEach(w => w());
+  root.classList.remove('wait');
+}
+setLang(root.lang);
+$('lang').addEventListener('click', () => {
+  const next = root.lang === 'es' ? 'en' : 'es';
+  store.set('lang', next);
+  setLang(next);
+});
 
 /* ── Partículas ── */
 let bits = [], canvas, ctx;
@@ -28,7 +66,7 @@ function sparks(x, y, colors, n = 26) {
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    document.body.append(canvas);
+    (document.querySelector('dialog[open]') || document.body).append(canvas); // encima de la ventana abierta
     requestAnimationFrame(drawSparks);
   }
   for (let i = 0; i < n; i++) {
@@ -248,7 +286,7 @@ if (!/Mac|iPhone|iPad/.test(navigator.platform)) {
     requestAnimationFrame(step);
   };
   addEventListener('wheel', e => {
-    if (calm.matches || e.ctrlKey || $('lb').open) return;
+    if (calm.matches || e.ctrlKey || document.querySelector('dialog[open]')) return;
     const atTop = scrollY <= 0 && e.deltaY < 0;
     const atEnd = scrollY >= root.scrollHeight - innerHeight - 1 && e.deltaY > 0;
     if (!atTop && !atEnd) return;
@@ -294,8 +332,8 @@ function show() {
     const v = addClip(box, el.dataset.video);
     if (calm.matches) { v.pause(); v.controls = true; v.removeAttribute('aria-hidden'); }
   }
-  $('lbName').textContent = el.dataset.name;
-  $('lbCount').textContent = `${at + 1} of ${shown.length}`;
+  $('lbName').textContent = t(el.dataset.name);
+  $('lbCount').textContent = `${at + 1} ${t('of')} ${shown.length}`;
   $('lbPrev').disabled = at === 0;
   $('lbNext').disabled = at === shown.length - 1;
   $('lbProgress').style.transform = `scaleX(${(at + 1) / shown.length})`;
@@ -350,6 +388,76 @@ const drop = cancel => {
 };
 stage.addEventListener('pointerup', () => drop(false));
 stage.addEventListener('pointercancel', () => drop(true));
+
+/* ── Cuestionario de contacto ── */
+const brief = $('brief'), briefForm = $('briefForm'), briefDone = $('briefDone'), sendBtn = $('briefSend');
+document.querySelectorAll('.cta').forEach(a => a.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  briefForm.hidden = false;
+  briefDone.hidden = true;
+  brief.showModal();
+  brief.scrollTop = 0;
+  root.style.overflow = 'hidden';
+}));
+brief.addEventListener('close', () => { root.style.overflow = ''; });
+brief.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => brief.close()));
+// Pulsar fuera también cierra; lo escrito se conserva por si vuelves a abrir.
+brief.addEventListener('pointerdown', e => { if (e.target === brief) brief.close(); });
+
+const briefMailto = d => {
+  const body = [d.message, '', d.name, d.email, d.phone].filter((x, i) => x || i === 1).join('\n');
+  return `${$('heroCta').href.split('?')[0]}?subject=${encodeURIComponent(`${d.type}: ${d.name}`)}&body=${encodeURIComponent(body)}`;
+};
+function briefFinish(d, title, text) {
+  $('briefThanks').textContent = `${t(title)} ${d.name.split(/\s+/)[0]}`;
+  $('briefReply').textContent = text;
+  briefForm.hidden = true;
+  briefDone.hidden = false;
+  brief.scrollTop = 0;
+  $('briefThanks').focus();
+}
+briefForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sendBtn.disabled) return;
+  const d = Object.fromEntries([...new FormData(briefForm)].map(([k, v]) => [k, v.trim()]));
+  $('briefError').hidden = true;
+  if (!WEB3FORMS) {
+    location.href = briefMailto(d);
+    return briefFinish(d, 'Almost there,', t('Your email app should have opened with the message ready. Just press send.'));
+  }
+  sendBtn.disabled = true;
+  sendBtn.textContent = t('Sending…');
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({
+        access_key: WEB3FORMS,
+        from_name: 'Portfolio',
+        subject: `${d.type}: ${d.name}`,
+        name: d.name,
+        email: d.email,
+        'Teléfono': d.phone || 'No lo ha dejado',
+        'Quiere': d.type,
+        message: d.message,
+        'Idioma': root.lang === 'es' ? 'Español' : 'Inglés',
+        botcheck: 'botcheck' in d,
+      }),
+    });
+    if (!res.ok || !(await res.json()).success) throw new Error('envío');
+    const r = brief.getBoundingClientRect();
+    briefFinish(d, 'Thanks,', `${t('Got it. I’ll write back to')} ${d.email}`);
+    sparks(r.x + r.width / 2, r.y + r.height / 3, [RED, '#fc8122', '#05718b'], 40);
+    briefForm.reset();
+  } catch {
+    $('briefMail').href = briefMailto(d);
+    $('briefError').hidden = false;
+  }
+  sendBtn.disabled = false;
+  sendBtn.textContent = t('Send');
+});
 
 /* ── Reel y cookies: Vimeo no se carga hasta que hay permiso ── */
 const notice = $('cookies');
