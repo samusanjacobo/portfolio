@@ -1,1333 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Samuel Cobo — Photography</title>
-  <meta name="description" content="Samuel Cobo — documentary, live music and orchestra photographer based in Madrid." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=Mrs+Saint+Delafield&display=swap"
-    rel="stylesheet" />
-  <script>
-    // Apply saved / system theme before first paint (avoids a flash)
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) { }
-      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://player.vimeo.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Samuel Cobo, concert and orchestra photographer in Madrid</title>
+  <meta name="description" content="Samuel Cobo photographs concerts, orchestras and street life in Madrid. See the photos and the showreel, and write to him about your next date.">
+  <link rel="canonical" href="https://samusanjacobo.github.io/portfolio/">
+  <meta name="theme-color" content="#dcddd2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samuel Cobo">
+  <meta property="og:title" content="Samuel Cobo, concert and orchestra photographer in Madrid">
+  <meta property="og:description" content="Concerts, orchestras and street, photographed in Madrid.">
+  <meta property="og:url" content="https://samusanjacobo.github.io/portfolio/">
+  <meta property="og:image" content="https://samusanjacobo.github.io/portfolio/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Singer pointing to the sky between orange and red stage lights, photographed by Samuel Cobo">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://samusanjacobo.github.io/portfolio/#website",
+        "url": "https://samusanjacobo.github.io/portfolio/",
+        "name": "Samuel Cobo",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://samusanjacobo.github.io/portfolio/#samuel" }
+      },
+      {
+        "@type": "ProfilePage",
+        "url": "https://samusanjacobo.github.io/portfolio/",
+        "name": "Samuel Cobo, concert and orchestra photographer in Madrid",
+        "isPartOf": { "@id": "https://samusanjacobo.github.io/portfolio/#website" },
+        "primaryImageOfPage": "https://samusanjacobo.github.io/portfolio/img/og.jpg",
+        "mainEntity": { "@id": "https://samusanjacobo.github.io/portfolio/#samuel" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://samusanjacobo.github.io/portfolio/#samuel",
+        "name": "Samuel Cobo",
+        "jobTitle": "Photographer",
+        "url": "https://samusanjacobo.github.io/portfolio/",
+        "image": "https://samusanjacobo.github.io/portfolio/img/web/about-960.webp",
+        "email": "mailto:contacto.samuelcobo@gmail.com",
+        "knowsAbout": ["Concert photography", "Orchestra photography", "Street photography"],
+        "homeLocation": {
+          "@type": "Place",
+          "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" }
+        },
+        "sameAs": ["https://instagram.com/samusanjacobo", "https://linktr.ee/samusanjacobo"]
+      }
+    ]
+  }
   </script>
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #dcddd2;
-      --ink: #121211;
-      --dim: rgba(18, 18, 17, 0.46);
-      --line: rgba(18, 18, 17, 0.16);
-      --soft: rgba(18, 18, 17, 0.74);
-      --ph: #c9cbbf;
-      --gutter: clamp(16px, 2.6vw, 40px);
-      --gap: clamp(10px, 1vw, 16px);
-      --display: 'Anton', 'Impact', sans-serif;
-      --script: 'Mrs Saint Delafield', cursive;
-      --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* dark theme: washed black + off-white */
-    :root[data-theme="dark"] {
-      --bg: #1a1a18;
-      --ink: #ebe7dd;
-      --dim: rgba(235, 231, 221, 0.46);
-      --line: rgba(235, 231, 221, 0.16);
-      --soft: rgba(235, 231, 221, 0.72);
-      --ph: #252522;
-      color-scheme: dark;
-    }
-
-    html.theme-anim body,
-    html.theme-anim body * {
-      transition: background-color 0.6s var(--ease), color 0.6s var(--ease), border-color 0.6s var(--ease), transform 0.45s var(--ease) !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 12px;
-      line-height: 1.45;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    ::selection {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    /* underline that disappears on hover */
-    .u {
-      background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-      padding-bottom: 1px;
-      transition: background-size 0.4s var(--ease);
-    }
-
-    .u:hover {
-      background-size: 0 1px;
-      background-position: 100% 100%;
-    }
-
-    /* underline that appears on hover */
-    .hov {
-      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-      padding-bottom: 1px;
-      transition: background-size 0.4s var(--ease);
-    }
-
-    .hov:hover {
-      background-size: 100% 1px;
-    }
-
-    /* ─── HEADER ─── */
-    .top {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 50;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 28px var(--gutter);
-      color: #fff;
-      mix-blend-mode: difference;
-      pointer-events: none;
-    }
-
-    .top>* {
-      pointer-events: auto;
-    }
-
-    .logo {
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
-
-    .logo sup {
-      font-size: 7px;
-      vertical-align: 6px;
-      margin-left: 1px;
-    }
-
-    .nav {
-      display: flex;
-      gap: 0.45em;
-      list-style: none;
-    }
-
-    .nav li+li::before {
-      content: '/';
-      margin-right: 0.45em;
-    }
-
-    .top-r {
-      display: flex;
-      align-items: center;
-      gap: clamp(18px, 2.4vw, 40px);
-    }
-
-    /* ─── THEME TOGGLE ─── */
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: none;
-      border: 0;
-      color: inherit;
-      font: inherit;
-      text-transform: inherit;
-      cursor: pointer;
-    }
-
-    .theme-toggle .lbl {
-      opacity: 0.45;
-      transition: opacity 0.3s;
-    }
-
-    :root:not([data-theme="dark"]) .theme-toggle .lbl.l,
-    :root[data-theme="dark"] .theme-toggle .lbl.d {
-      opacity: 1;
-    }
-
-    .theme-toggle .track {
-      position: relative;
-      width: 28px;
-      height: 14px;
-      border: 1px solid currentColor;
-      border-radius: 999px;
-    }
-
-    .theme-toggle .knob {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-      transition: transform 0.45s var(--ease);
-    }
-
-    :root[data-theme="dark"] .theme-toggle .knob {
-      transform: translateX(14px);
-    }
-
-    .theme-toggle:focus-visible,
-    .menu-btn:focus-visible {
-      outline: 1px solid currentColor;
-      outline-offset: 4px;
-    }
-
-    @media (max-width: 640px) {
-      .theme-toggle .lbl {
-        display: none;
-      }
-    }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 0;
-      color: inherit;
-      font: inherit;
-      text-transform: inherit;
-      cursor: pointer;
-    }
-
-    /* ─── DISPLAY TYPE ─── */
-    .display {
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(64px, 13.2vw, 260px);
-      line-height: 0.84;
-      letter-spacing: -0.005em;
-      white-space: nowrap;
-    }
-
-    /* letter replaced by a handwritten one */
-    .display .sw {
-      position: relative;
-      display: inline-block;
-      color: transparent;
-    }
-
-    .display .sw::after {
-      content: attr(data-l);
-      position: absolute;
-      left: 50%;
-      top: 0.12em;
-      transform: translateX(-50%);
-      font-family: var(--script);
-      font-size: 1.32em;
-      line-height: 1;
-      color: var(--ink);
-      letter-spacing: 0;
-      pointer-events: none;
-    }
-
-    .head {
-      padding: 0 var(--gutter);
-    }
-
-    .head .meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      padding-bottom: 14px;
-      color: var(--dim);
-    }
-
-    /* ─── HERO ─── */
-    .hero {
-      padding-top: 110px;
-    }
-
-    .hero .display {
-      font-size: clamp(48px, 18.4vw, 400px);
-    }
-
-    .hero-meta {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: var(--gap);
-      padding: 0 var(--gutter);
-      margin: clamp(48px, 9vw, 150px) 0 18px;
-    }
-
-    .hero-meta p:nth-child(1) {
-      grid-column: 1 / 4;
-    }
-
-    .hero-meta p:nth-child(2) {
-      grid-column: 5 / 9;
-    }
-
-    .hero-meta p:nth-child(3) {
-      grid-column: 10 / 13;
-      text-align: right;
-    }
-
-    .hero-meta .dim {
-      color: var(--dim);
-    }
-
-    .hero-img {
-      margin: 0 var(--gutter);
-      overflow: hidden;
-      height: min(82vh, 62vw);
-    }
-
-    .hero-img img {
-      width: 100%;
-      height: 115%;
-      object-fit: cover;
-      object-position: center 35%;
-      will-change: transform;
-    }
-
-    /* ─── SECTIONS ─── */
-    section {
-      padding-top: clamp(110px, 16vw, 240px);
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: var(--gap);
-      padding: 0 var(--gutter);
-    }
-
-    .label {
-      color: var(--dim);
-    }
-
-    .label b {
-      font-weight: 400;
-      color: var(--ink);
-      margin-right: 1.4em;
-    }
-
-    /* ─── ABOUT ─── */
-    .about {
-      margin-top: clamp(40px, 7vw, 110px);
-      align-items: start;
-    }
-
-    .about .label {
-      grid-column: 1 / 4;
-    }
-
-    .about-text {
-      grid-column: 5 / 10;
-      text-transform: none;
-    }
-
-    .about-text .lead {
-      font-size: clamp(20px, 2.1vw, 32px);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      margin-bottom: 1.6em;
-    }
-
-    .about-text p:not(.lead) {
-      font-size: 13px;
-      line-height: 1.6;
-      max-width: 48ch;
-      margin-bottom: 1.1em;
-      color: var(--soft);
-    }
-
-    .about-text .links {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      margin-top: 2.2em;
-      text-transform: uppercase;
-      font-size: 12px;
-    }
-
-    .about-fig {
-      grid-column: 11 / 13;
-    }
-
-    .about-fig img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      filter: grayscale(1) contrast(1.05);
-    }
-
-    .about-fig figcaption {
-      margin-top: 10px;
-    }
-
-    /* ─── REEL ─── */
-    .reel {
-      margin-top: clamp(40px, 7vw, 110px);
-    }
-
-    .reel .label {
-      grid-column: 1 / 4;
-    }
-
-    .reel-frame {
-      grid-column: 5 / 13;
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: var(--ph);
-    }
-
-    .reel-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* ─── ALBUMS ─── */
-    .albums {
-      margin-top: clamp(60px, 9vw, 150px);
-      align-items: start;
-    }
-
-    .index {
-      grid-column: 1 / 5;
-      position: sticky;
-      top: 90px;
-    }
-
-    .index h3 {
-      font-weight: 400;
-      margin-bottom: 18px;
-    }
-
-    .index h3 sup {
-      font-size: 0.62em;
-      vertical-align: 0.6em;
-      margin-left: 2px;
-    }
-
-    .index ol {
-      list-style: none;
-    }
-
-    .index li a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--dim);
-      line-height: 1.5;
-      transition: color 0.3s;
-    }
-
-    .index li a::before {
-      content: '⟶';
-      font-size: 13px;
-      width: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: width 0.4s var(--ease), opacity 0.3s;
-    }
-
-    .index li a:hover,
-    .index li a.is-active {
-      color: var(--ink);
-    }
-
-    .index li a.is-active::before {
-      width: 20px;
-      opacity: 1;
-    }
-
-    .index li a.is-active span {
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      text-decoration-thickness: 1px;
-    }
-
-    .album-list {
-      grid-column: 5 / 13;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(90px, 11vw, 180px);
-    }
-
-    .album {
-      scroll-margin-top: 80px;
-    }
-
-    .album-head {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: var(--gap);
-      margin-bottom: 28px;
-    }
-
-    .album-head h2 {
-      grid-column: 1 / 4;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(34px, 3.6vw, 60px);
-      line-height: 0.9;
-    }
-
-    .album-head h2 sup {
-      font-family: var(--sans);
-      font-size: 11px;
-      vertical-align: top;
-      margin-left: 4px;
-    }
-
-    .album-head p {
-      grid-column: 4 / 9;
-      text-transform: none;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--soft);
-      max-width: 62ch;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--gap);
-    }
-
-    .grid .wide {
-      grid-column: 1 / -1;
-    }
-
-    .grid button {
-      display: block;
-      width: 100%;
-      border: 0;
-      padding: 0;
-      background: var(--ph);
-      cursor: zoom-in;
-      overflow: hidden;
-    }
-
-    .grid img {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-      transition: transform 1.2s var(--ease);
-    }
-
-    .grid button:hover img {
-      transform: scale(1.025);
-    }
-
-    /* ─── WORK ─── */
-    .work {
-      margin-top: clamp(40px, 7vw, 110px);
-      align-items: start;
-    }
-
-    .work .label {
-      grid-column: 1 / 4;
-    }
-
-    .work-col h3 {
-      font-weight: 400;
-      margin-bottom: 14px;
-    }
-
-    .work-col.c1 {
-      grid-column: 5 / 9;
-    }
-
-    .work-col.c2 {
-      grid-column: 9 / 13;
-    }
-
-    .work-col ul {
-      list-style: none;
-      border-top: 1px solid var(--line);
-    }
-
-    .work-col li {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .work-col li span:last-child {
-      color: var(--dim);
-    }
-
-    /* ─── CONTACT ─── */
-    .contact {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .contact-body {
-      flex: 1;
-      margin-top: clamp(40px, 6vw, 90px);
-      align-items: start;
-    }
-
-    .contact-body .label {
-      grid-column: 1 / 4;
-    }
-
-    .contact-lead {
-      grid-column: 5 / 10;
-      font-size: clamp(20px, 2.1vw, 32px);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      text-transform: none;
-    }
-
-    .contact-info {
-      grid-column: 10 / 13;
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-    }
-
-    .contact-info div {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-
-    footer {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: var(--gap);
-      padding: 120px var(--gutter) 28px;
-    }
-
-    footer>span:first-child {
-      grid-column: 1 / 5;
-    }
-
-    footer>span:nth-child(2) {
-      grid-column: 5 / 10;
-      color: var(--dim);
-    }
-
-    footer>a {
-      grid-column: 10 / 13;
-      justify-self: start;
-    }
-
-    /* ─── LIGHTBOX ─── */
-    .lb {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--bg);
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.45s var(--ease), visibility 0s 0.45s;
-    }
-
-    .lb.open {
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.45s var(--ease);
-    }
-
-    .lb-bar {
-      display: flex;
-      justify-content: space-between;
-      padding: 28px var(--gutter);
-    }
-
-    .lb button {
-      background: none;
-      border: 0;
-      font: inherit;
-      color: inherit;
-      text-transform: inherit;
-      cursor: pointer;
-    }
-
-    .lb-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 var(--gutter);
-      min-height: 0;
-    }
-
-    .lb-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      transition: opacity 0.3s;
-    }
-
-    .lb-stage .zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-    }
-
-    .lb-stage .zone.prev {
-      left: 0;
-      cursor: w-resize;
-    }
-
-    .lb-stage .zone.next {
-      right: 0;
-      cursor: e-resize;
-    }
-
-    /* ─── REVEAL ─── */
-    .rv {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
-    }
-
-    .rv.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    .hero .display .clip {
-      display: inline-block;
-      overflow: hidden;
-      padding: 0.04em 0 0.34em;
-      margin-bottom: -0.34em;
-    }
-
-    .hero .display .ch {
-      display: inline-block;
-      transform: translateY(110%);
-      animation: rise 1.3s var(--ease) 0.1s forwards;
-    }
-
-    @keyframes rise {
-      to {
-        transform: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      .rv,
-      .hero .display .ch {
-        opacity: 1;
-        transform: none;
-        animation: none;
-        transition: none;
-      }
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
-
-      .about .label,
-      .reel .label,
-      .work .label,
-      .contact-body .label {
-        grid-column: 1 / -1;
-        margin-bottom: 18px;
-      }
-
-      .about-text {
-        grid-column: 1 / 9;
-      }
-
-      .about-fig {
-        grid-column: 9 / 13;
-      }
-
-      .reel-frame {
-        grid-column: 1 / -1;
-      }
-
-      .index {
-        grid-column: 1 / -1;
-        position: static;
-        margin-bottom: 56px;
-      }
-
-      .album-list {
-        grid-column: 1 / -1;
-      }
-
-      .work-col.c1 {
-        grid-column: 1 / 7;
-      }
-
-      .work-col.c2 {
-        grid-column: 7 / 13;
-      }
-
-      .contact-lead {
-        grid-column: 1 / 9;
-      }
-
-      .contact-info {
-        grid-column: 9 / 13;
-      }
-    }
-
-    @media (max-width: 640px) {
-      body {
-        font-size: 11px;
-      }
-
-      .top {
-        padding: 20px var(--gutter);
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .nav {
-        display: none;
-        position: fixed;
-        inset: 0;
-        flex-direction: column;
-        justify-content: center;
-        gap: 4px;
-        padding: 0 var(--gutter);
-        font-family: var(--display);
-        font-size: 15vw;
-        line-height: 1;
-      }
-
-      .nav li+li::before {
-        content: none;
-      }
-
-      .top.menu-open {
-        mix-blend-mode: normal;
-        color: var(--ink);
-        background: var(--bg);
-        bottom: 0;
-        align-items: flex-start;
-      }
-
-      .top.menu-open .nav {
-        display: flex;
-      }
-
-      .top.menu-open .logo,
-      .top.menu-open .menu-btn,
-      .top.menu-open .theme-toggle {
-        position: relative;
-        z-index: 2;
-      }
-
-      .hero {
-        padding-top: 90px;
-      }
-
-      .hero-meta {
-        grid-template-columns: 1fr 1fr;
-        row-gap: 18px;
-      }
-
-      .hero-meta p:nth-child(1) {
-        grid-column: 1;
-      }
-
-      .hero-meta p:nth-child(2) {
-        grid-column: 2;
-        text-align: right;
-      }
-
-      .hero-meta p:nth-child(3) {
-        display: none;
-      }
-
-      .hero-img {
-        height: 120vw;
-      }
-
-      .display {
-        font-size: 17.5vw;
-      }
-
-      .about-text,
-      .about-fig,
-      .work-col.c1,
-      .work-col.c2,
-      .contact-lead,
-      .contact-info {
-        grid-column: 1 / -1;
-      }
-
-      .about-fig {
-        order: -1;
-        width: 58%;
-        margin-bottom: 36px;
-      }
-
-      .about .label {
-        order: -2;
-      }
-
-      .work-col.c2 {
-        margin-top: 40px;
-      }
-
-      .contact-info {
-        margin-top: 48px;
-      }
-
-      .album-head {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .album-head h2,
-      .album-head p {
-        grid-column: 1;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      footer {
-        grid-template-columns: 1fr 1fr;
-        row-gap: 10px;
-        padding-top: 80px;
-      }
-
-      footer>span:first-child {
-        grid-column: 1;
-      }
-
-      footer>span:nth-child(2) {
-        display: none;
-      }
-
-      footer>a {
-        grid-column: 2;
-        justify-self: end;
-      }
-    }
-  </style>
 </head>
-
 <body>
+  <a class="skip" href="#photos">Skip to the photos</a>
 
-  <!-- HEADER -->
-  <header class="top" id="siteHeader">
-    <a href="#hero" class="logo">Samuel Cobo<sup>®</sup></a>
-    <div class="top-r">
-    <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false"
-      aria-label="Dark mode">
-      <span class="lbl l">Light</span><span class="track"><span class="knob"></span></span><span class="lbl d">Dark</span>
-    </button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">Menu</button>
-    <ul class="nav" id="nav">
-      <li><a class="hov" href="#about">About</a></li>
-      <li><a class="hov" href="#reel">Reel</a></li>
-      <li><a class="hov" href="#albums">Albums</a></li>
-      <li><a class="hov" href="#work">Work</a></li>
-      <li><a class="hov" href="#contact">Contact</a></li>
-    </ul>
-    </div>
+  <header class="top">
+    <nav aria-label="Main">
+      <a href="#photos">Photos</a>
+      <a href="#reel">Reel</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="cta" id="topCta" href="mailto:contacto.samuelcobo@gmail.com?subject=Photos%20for%20a%20concert" tabindex="-1" aria-hidden="true">Get in touch</a>
+    <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span><i></i></span></button>
+    <div class="progress" id="progress" aria-hidden="true"></div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="head">
-      <h1 class="display" aria-label="Samuel Cobo">
-        <span class="clip"><span class="ch">Samuel&nbsp;</span></span><span class="clip"><span class="ch">C<span
-              class="sw" data-l="o">O</span>bo</span></span>
-      </h1>
-    </div>
-    <div class="hero-meta">
-      <p>Photography portfolio<br /><span class="dim">Madrid, Spain</span></p>
-      <p>Documentary · Live Music · Orchestra</p>
-      <p><a class="u" href="#albums">Scroll ↓</a></p>
-    </div>
-    <div class="hero-img">
-      <img id="heroImg" src="img/hero.jpg" alt="Live performance photographed by Samuel Cobo" />
-    </div>
-  </section>
+  <div id="page">
+    <main>
+      <h1>Samuel Cobo</h1>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="head">
-      <div class="meta"><span>(01)</span><span>Who</span></div>
-      <h2 class="display rv">Ab<span class="sw" data-l="o">O</span>ut</h2>
-    </div>
-    <div class="row about">
-      <p class="label"><b>(01)</b>About</p>
-      <div class="about-text rv">
-        <p class="lead">Hello, my name is Samuel — a photographer based in Madrid.</p>
-        <p>His work is rooted in a documentary approach, capturing the real energy of each moment without interfering
-          or staging.</p>
-        <p>Interested in what happens beyond the obvious — the gestures, the atmosphere, the in-between frames that
-          define an event. Whether in concert halls or live venues, the goal is to translate the experience of being
-          there into images that feel immediate and authentic.</p>
-        <div class="links">
-          <a class="u" href="mailto:contacto.samuelcobo@gmail.com">contacto.samuelcobo@gmail.com</a>
-          <a class="u" href="https://linktr.ee/samusanjacobo" target="_blank" rel="noopener">linktr.ee/samusanjacobo</a>
+      <section class="board" aria-label="Introduction">
+        <a class="door orchestra" href="#photos" data-filter="orchestra">
+          <img src="img/web/hero-960.webp" srcset="img/web/hero-480.webp 480w, img/web/hero-960.webp 960w, img/web/hero-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 45vw" width="3744" height="2496" fetchpriority="high" alt="Violin and bow in close-up, black and white">
+          <span>Orchestra <b data-count="orchestra">10</b></span>
+        </a>
+        <a class="door live" href="#photos" data-filter="live">
+          <img src="img/web/live-02-960.webp" srcset="img/web/live-02-960.webp 960w, img/web/live-02-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 75vh" width="1920" height="1280" alt="Singer alone at the microphone in a beam of blue light">
+          <span>Live music <b data-count="live">13</b></span>
+        </a>
+        <div class="intro">
+          <p>Concerts, orchestras and street, photographed in Madrid.</p>
+          <a class="cta" id="heroCta" href="mailto:contacto.samuelcobo@gmail.com?subject=Photos%20for%20a%20concert">Get in touch</a>
         </div>
-      </div>
-      <figure class="about-fig rv">
-        <img src="img/about.jpg" alt="Portrait of Samuel Cobo" loading="lazy" />
-        <figcaption>Madrid</figcaption>
-      </figure>
-    </div>
-  </section>
+        <a class="door street" href="#photos" data-filter="street">
+          <img src="img/web/street-03-960.webp" srcset="img/web/street-03-480.webp 480w, img/web/street-03-960.webp 960w" sizes="(max-width: 700px) 50vw, 34vw" width="1915" height="808" alt="Grey-haired man in a denim jacket looking into a shop window">
+          <span>Street <b data-count="street">8</b></span>
+        </a>
+      </section>
 
-  <!-- REEL -->
-  <section id="reel">
-    <div class="head">
-      <div class="meta"><span>(02)</span><span>Reel</span></div>
-      <h2 class="display rv">Sh<span class="sw" data-l="o">O</span>wreel</h2>
-    </div>
-    <div class="row reel">
-      <p class="label"><b>(02)</b>Showreel</p>
-      <div class="reel-frame rv">
-        <iframe src="https://player.vimeo.com/video/1022295533?autoplay=0&title=0&byline=0&portrait=0&color=121211"
-          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"
-          title="Samuel Cobo — Reel"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- ALBUMS -->
-  <section id="albums">
-    <div class="head">
-      <div class="meta"><span>(03)</span><span>Selected work</span></div>
-      <h2 class="display rv">Alb<span class="sw" data-l="u">U</span>ms</h2>
-    </div>
-
-    <div class="row albums">
-      <aside class="index">
-        <h3>All albums<sup>(03)</sup></h3>
-        <ol>
-          <li><a href="#orchestra" data-for="orchestra"><span>Orchestra</span></a></li>
-          <li><a href="#live" data-for="live"><span>Live Music</span></a></li>
-          <li><a href="#street" data-for="street"><span>Street</span></a></li>
-        </ol>
-      </aside>
-
-      <div class="album-list">
-
-        <!-- ALBUM: ORCHESTRA
-             Para añadir una foto: copia una línea <button>…</button> y cambia la ruta.
-             class="wide" hace que la foto ocupe todo el ancho. El contador se actualiza solo. -->
-        <article class="album" id="orchestra">
-          <header class="album-head rv">
-            <h2>Orchestra<sup data-count></sup></h2>
-            <p>Live performance demands precision, awareness and timing. I document concerts with a discreet presence,
-              focusing on expression, coordination and atmosphere. From full ensemble moments to individual musicians,
-              my aim is to translate the intensity and precision of each show into still images. Every concert is
-              approached with respect for the stage, the audience and the music itself. With experience working with
-              large ensembles, I adapt confidently to low-light environments and provide complete visual coverage, from
-              rehearsals to the live show.</p>
-          </header>
-          <div class="grid">
-            <button class="wide rv"><img src="img/orchestra/ofoto1.png" alt="Orchestra 1" loading="lazy" /></button>
-            <button class="rv"><img src="img/orchestra/ofoto2.png" alt="Orchestra 2" loading="lazy" /></button>
-            <button class="rv"><img src="img/orchestra/ofoto3.png" alt="Orchestra 3" loading="lazy" /></button>
-            <button class="rv"><img src="img/orchestra/ofoto4.png" alt="Orchestra 4" loading="lazy" /></button>
-            <button class="rv"><img src="img/orchestra/ofoto5.png" alt="Orchestra 5" loading="lazy" /></button>
-            <button class="rv"><img src="img/orchestra/ofoto6.png" alt="Orchestra 6" loading="lazy" /></button>
-            <button class="rv"><img src="img/orchestra/ofoto7.png" alt="Orchestra 7" loading="lazy" /></button>
+      <section id="photos">
+        <div class="bar">
+          <h2>Photos</h2>
+          <div class="filters" role="group" aria-label="Filter the photos">
+            <button type="button" data-filter="all" aria-pressed="true">All <b data-count="all">41</b></button>
+            <button type="button" data-filter="live" aria-pressed="false">Live music <b data-count="live">13</b></button>
+            <button type="button" data-filter="orchestra" aria-pressed="false">Orchestra <b data-count="orchestra">10</b></button>
+            <button type="button" data-filter="street" aria-pressed="false">Street <b data-count="street">8</b></button>
+            <button type="button" data-filter="match" aria-pressed="false">Charity match <b data-count="match">10</b></button>
           </div>
-        </article>
+        </div>
+        <!-- Esta lista la escribe tools/fotos.py a partir de tools/fotos.json. No la edites a mano. -->
+        <div class="wall" id="wall">
+<!-- FOTOS -->
+      <a class="ph wide" href="img/web/live-01-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#f95a29"><img src="img/web/live-01-480.webp" srcset="img/web/live-01-480.webp 480w, img/web/live-01-960.webp 960w, img/web/live-01-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Singer in a black hoodie pointing to the sky between orange and red stage lights"></a>
+      <a class="ph" href="img/web/orchestra-03a-850.webp" data-album="orchestra" data-name="Orchestra" style="--r:0.6667;--tone:#ab7250"><img src="img/web/orchestra-03a-480.webp" srcset="img/web/orchestra-03a-480.webp 480w, img/web/orchestra-03a-850.webp 850w" sizes="(max-width: 700px) 50vw, 25vw" width="850" height="1275" loading="lazy" decoding="async" alt="Curly-haired orchestra musician in profile, waiting for her entry"></a>
+      <a class="ph" href="img/web/street-01a-853.webp" data-album="street" data-name="Street" style="--r:0.6685;--tone:#9e7a57"><img src="img/web/street-01a-480.webp" srcset="img/web/street-01a-480.webp 480w, img/web/street-01a-853.webp 853w" sizes="(max-width: 700px) 50vw, 25vw" width="853" height="1276" loading="lazy" decoding="async" alt="Street vendor in a flat cap behind his baskets, under a parasol"></a>
+      <a class="ph" href="img/web/live-05b-850.webp" data-album="live" data-name="Live music" style="--r:0.6661;--tone:#191919"><img src="img/web/live-05b-480.webp" srcset="img/web/live-05b-480.webp 480w, img/web/live-05b-850.webp 850w" sizes="(max-width: 700px) 50vw, 25vw" width="850" height="1276" loading="lazy" decoding="async" alt="Guitarist looking down at his guitar under two spotlights, black and white"></a>
+      <a class="ph wide" href="img/web/match-06-1920.webp" data-album="match" data-name="Charity match" style="--r:1.7778;--tone:#a57d3b"><img src="img/web/match-06-480.webp" srcset="img/web/match-06-480.webp 480w, img/web/match-06-960.webp 960w, img/web/match-06-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Players and guests laughing during the group photo"></a>
+      <a class="ph" href="img/web/orchestra-04-1920.webp" data-album="orchestra" data-name="Orchestra" style="--r:1.5000;--tone:#98745c"><img src="img/web/orchestra-04-480.webp" srcset="img/web/orchestra-04-480.webp 480w, img/web/orchestra-04-960.webp 960w, img/web/orchestra-04-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Close-up of the valves of a French horn"></a>
+      <a class="ph" href="img/web/live-08-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#155a64"><img src="img/web/live-08-480.webp" srcset="img/web/live-08-480.webp 480w, img/web/live-08-960.webp 960w, img/web/live-08-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Bass player raising the neck of the bass in blue haze"></a>
+      <a class="ph" href="img/web/match-15-1920.webp" data-album="match" data-name="Charity match" style="--r:1.7778;--tone:#d8554c"><img src="img/web/match-15-480.webp" srcset="img/web/match-15-480.webp 480w, img/web/match-15-960.webp 960w, img/web/match-15-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Man in a leather coat making a victory sign from the dugout"></a>
+      <a class="ph" href="img/web/street-02b-850.webp" data-album="street" data-name="Street" style="--r:0.6661;--tone:#8a7e72"><img src="img/web/street-02b-480.webp" srcset="img/web/street-02b-480.webp 480w, img/web/street-02b-850.webp 850w" sizes="(max-width: 700px) 50vw, 25vw" width="850" height="1276" loading="lazy" decoding="async" alt="Gondolier in a striped shirt ducking under an iron bridge"></a>
+      <a class="ph" href="img/web/match-clip-7-1920.webp" data-album="match" data-name="Charity match" data-video="video/match/clip7.mp4" style="--r:1.7778;--tone:#c7ba4b"><img src="img/web/match-clip-7-480.webp" srcset="img/web/match-clip-7-480.webp 480w, img/web/match-clip-7-960.webp 960w, img/web/match-clip-7-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Player number 47 watching the match from the touchline"><span class="clip">Clip</span></a>
+      <a class="ph" href="img/web/orchestra-06a-853.webp" data-album="orchestra" data-name="Orchestra" style="--r:0.6685;--tone:#8a6347"><img src="img/web/orchestra-06a-480.webp" srcset="img/web/orchestra-06a-480.webp 480w, img/web/orchestra-06a-853.webp 853w" sizes="(max-width: 700px) 50vw, 25vw" width="853" height="1276" loading="lazy" decoding="async" alt="Conductor with both hands raised in front of the orchestra"></a>
+      <a class="ph" href="img/web/match-05-1920.webp" data-album="match" data-name="Charity match" style="--r:1.7778;--tone:#6c5d23"><img src="img/web/match-05-480.webp" srcset="img/web/match-05-480.webp 480w, img/web/match-05-960.webp 960w, img/web/match-05-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Boots of two players and the ball before kick-off"></a>
+      <a class="ph" href="img/web/live-07a-855.webp" data-album="live" data-name="Live music" style="--r:0.6701;--tone:#fc7d28"><img src="img/web/live-07a-480.webp" srcset="img/web/live-07a-480.webp 480w, img/web/live-07a-855.webp 855w" sizes="(max-width: 700px) 50vw, 25vw" width="855" height="1276" loading="lazy" decoding="async" alt="Singer with a microphone in front of streaks of neon light"></a>
+      <a class="ph" href="img/web/live-04-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#070909"><img src="img/web/live-04-480.webp" srcset="img/web/live-04-480.webp 480w, img/web/live-04-960.webp 960w, img/web/live-04-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Singer in a denim jacket leaning into the microphone, black and white"></a>
+      <a class="ph" href="img/web/street-04a-854.webp" data-album="street" data-name="Street" style="--r:0.6693;--tone:#98827c"><img src="img/web/street-04a-480.webp" srcset="img/web/street-04a-480.webp 480w, img/web/street-04a-854.webp 854w" sizes="(max-width: 700px) 50vw, 25vw" width="854" height="1276" loading="lazy" decoding="async" alt="Grey horse rearing up in the middle of a packed crowd"></a>
+      <a class="ph wide" href="img/web/orchestra-01-1920.webp" data-album="orchestra" data-name="Orchestra" style="--r:1.5000;--tone:#b76d35"><img src="img/web/orchestra-01-480.webp" srcset="img/web/orchestra-01-480.webp 480w, img/web/orchestra-01-960.webp 960w, img/web/orchestra-01-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Hands of two violinists playing side by side in warm light"></a>
+      <a class="ph" href="img/web/live-11-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#e06a30"><img src="img/web/live-11-480.webp" srcset="img/web/live-11-480.webp 480w, img/web/live-11-960.webp 960w, img/web/live-11-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="3744" height="2496" loading="lazy" decoding="async" alt="Musician in a white T-shirt with a singer and a neon sign behind him"></a>
+      <a class="ph" href="img/web/orchestra-05b-849.webp" data-album="orchestra" data-name="Orchestra" style="--r:0.6654;--tone:#6a5941"><img src="img/web/orchestra-05b-480.webp" srcset="img/web/orchestra-05b-480.webp 480w, img/web/orchestra-05b-849.webp 849w" sizes="(max-width: 700px) 50vw, 25vw" width="849" height="1276" loading="lazy" decoding="async" alt="Singer in a green satin dress at the microphone"></a>
+      <a class="ph" href="img/web/match-12-1920.webp" data-album="match" data-name="Charity match" style="--r:1.7778;--tone:#f7a45b"><img src="img/web/match-12-480.webp" srcset="img/web/match-12-480.webp 480w, img/web/match-12-960.webp 960w, img/web/match-12-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Player in black talking with a woman from the association"></a>
+      <a class="ph" href="img/web/street-05-1915.webp" data-album="street" data-name="Street" style="--r:1.5008;--tone:#5f5f5f"><img src="img/web/street-05-480.webp" srcset="img/web/street-05-480.webp 480w, img/web/street-05-960.webp 960w, img/web/street-05-1915.webp 1915w" sizes="(max-width: 700px) 50vw, 25vw" width="1915" height="1276" loading="lazy" decoding="async" alt="Busker sitting on the pavement with an acoustic guitar, black and white"></a>
+      <a class="ph" href="img/web/match-02-1920.webp" data-album="match" data-name="Charity match" style="--r:1.7778;--tone:#b78750"><img src="img/web/match-02-480.webp" srcset="img/web/match-02-480.webp 480w, img/web/match-02-960.webp 960w, img/web/match-02-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Woman in a striped scarf waving from the pitch"></a>
+      <a class="ph" href="img/web/live-07b-854.webp" data-album="live" data-name="Live music" style="--r:0.6693;--tone:#928068"><img src="img/web/live-07b-480.webp" srcset="img/web/live-07b-480.webp 480w, img/web/live-07b-854.webp 854w" sizes="(max-width: 700px) 50vw, 25vw" width="854" height="1276" loading="lazy" decoding="async" alt="Guitarist on a stool against an ivy-covered brick wall"></a>
+      <a class="ph" href="img/web/live-02-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#05718b"><img src="img/web/live-02-480.webp" srcset="img/web/live-02-480.webp 480w, img/web/live-02-960.webp 960w, img/web/live-02-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Singer alone at the microphone in a beam of blue light"></a>
+      <a class="ph" href="img/web/orchestra-06b-850.webp" data-album="orchestra" data-name="Orchestra" style="--r:0.6661;--tone:#9b664a"><img src="img/web/orchestra-06b-480.webp" srcset="img/web/orchestra-06b-480.webp 480w, img/web/orchestra-06b-850.webp 850w" sizes="(max-width: 700px) 50vw, 25vw" width="850" height="1276" loading="lazy" decoding="async" alt="Violin section seen from the side with red lights behind"></a>
+      <a class="ph" href="img/web/match-clip-2-1920.webp" data-album="match" data-name="Charity match" data-video="video/match/clip2.mp4" style="--r:1.7778;--tone:#85361c"><img src="img/web/match-clip-2-480.webp" srcset="img/web/match-clip-2-480.webp 480w, img/web/match-clip-2-960.webp 960w, img/web/match-clip-2-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Man holding up the orange shirt of the association"><span class="clip">Clip</span></a>
+      <a class="ph wide" href="img/web/street-03-1915.webp" data-album="street" data-name="Street" style="--r:2.3700;--tone:#a58460"><img src="img/web/street-03-480.webp" srcset="img/web/street-03-480.webp 480w, img/web/street-03-960.webp 960w, img/web/street-03-1915.webp 1915w" sizes="(max-width: 700px) 100vw, 50vw" width="1915" height="808" loading="lazy" decoding="async" alt="Grey-haired man in a denim jacket looking into a shop window"></a>
+      <a class="ph" href="img/web/live-05a-853.webp" data-album="live" data-name="Live music" style="--r:0.6685;--tone:#252525"><img src="img/web/live-05a-480.webp" srcset="img/web/live-05a-480.webp 480w, img/web/live-05a-853.webp 853w" sizes="(max-width: 700px) 50vw, 25vw" width="853" height="1276" loading="lazy" decoding="async" alt="Singer in profile with a hand behind her head, black and white"></a>
+      <a class="ph wide" href="img/web/match-17-1920.webp" data-album="match" data-name="Charity match" style="--r:1.7778;--tone:#cc966e"><img src="img/web/match-17-480.webp" srcset="img/web/match-17-480.webp 480w, img/web/match-17-960.webp 960w, img/web/match-17-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Reporters interviewing a player after the match"></a>
+      <a class="ph" href="img/web/orchestra-02-1916.webp" data-album="orchestra" data-name="Orchestra" style="--r:1.5039;--tone:#635044"><img src="img/web/orchestra-02-480.webp" srcset="img/web/orchestra-02-480.webp 480w, img/web/orchestra-02-960.webp 960w, img/web/orchestra-02-1916.webp 1916w" sizes="(max-width: 700px) 50vw, 25vw" width="1916" height="1274" loading="lazy" decoding="async" alt="Trombone section waiting for their entry"></a>
+      <a class="ph" href="img/web/street-01b-850.webp" data-album="street" data-name="Street" style="--r:0.6661;--tone:#97795b"><img src="img/web/street-01b-480.webp" srcset="img/web/street-01b-480.webp 480w, img/web/street-01b-850.webp 850w" sizes="(max-width: 700px) 50vw, 25vw" width="850" height="1276" loading="lazy" decoding="async" alt="Two women crossing below a curved city façade"></a>
+      <a class="ph" href="img/web/live-06-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#9c7255"><img src="img/web/live-06-480.webp" srcset="img/web/live-06-480.webp 480w, img/web/live-06-960.webp 960w, img/web/live-06-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="5610" height="3740" loading="lazy" decoding="async" alt="Guitarist playing a white electric guitar in a bar"></a>
+      <a class="ph" href="img/web/orchestra-03b-849.webp" data-album="orchestra" data-name="Orchestra" style="--r:0.6659;--tone:#716366"><img src="img/web/orchestra-03b-480.webp" srcset="img/web/orchestra-03b-480.webp 480w, img/web/orchestra-03b-849.webp 849w" sizes="(max-width: 700px) 50vw, 25vw" width="849" height="1275" loading="lazy" decoding="async" alt="Percussionist leaning over the bass drum"></a>
+      <a class="ph" href="img/web/match-clip-6-1920.webp" data-album="match" data-name="Charity match" data-video="video/match/clip6.mp4" style="--r:1.7778;--tone:#8d924b"><img src="img/web/match-clip-6-480.webp" srcset="img/web/match-clip-6-480.webp 480w, img/web/match-clip-6-960.webp 960w, img/web/match-clip-6-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Foot rolling and kicking the ball on the touchline"><span class="clip">Clip</span></a>
+      <a class="ph wide" href="img/web/live-10-1920.webp" data-album="live" data-name="Live music" style="--r:2.3599;--tone:#e6986a"><img src="img/web/live-10-480.webp" srcset="img/web/live-10-480.webp 480w, img/web/live-10-960.webp 960w, img/web/live-10-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="5803" height="2459" loading="lazy" decoding="async" alt="Singer under a neon sign, seen between two people in the audience"></a>
+      <a class="ph" href="img/web/match-11-1920.webp" data-album="match" data-name="Charity match" style="--r:1.7778;--tone:#c36b31"><img src="img/web/match-11-480.webp" srcset="img/web/match-11-480.webp 480w, img/web/match-11-960.webp 960w, img/web/match-11-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The association interviewing two guests in match shirts"></a>
+      <a class="ph" href="img/web/street-02a-854.webp" data-album="street" data-name="Street" style="--r:0.6693;--tone:#766e4e"><img src="img/web/street-02a-480.webp" srcset="img/web/street-02a-480.webp 480w, img/web/street-02a-854.webp 854w" sizes="(max-width: 700px) 50vw, 25vw" width="854" height="1276" loading="lazy" decoding="async" alt="Smiling man in a flat cap playing the accordion"></a>
+      <a class="ph" href="img/web/orchestra-07-1920.webp" data-album="orchestra" data-name="Orchestra" style="--r:1.5000;--tone:#8c5738"><img src="img/web/orchestra-07-480.webp" srcset="img/web/orchestra-07-480.webp 480w, img/web/orchestra-07-960.webp 960w, img/web/orchestra-07-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Violin and bow in close-up"></a>
+      <a class="ph" href="img/web/live-03-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#fc8122"><img src="img/web/live-03-480.webp" srcset="img/web/live-03-480.webp 480w, img/web/live-03-960.webp 960w, img/web/live-03-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="3744" height="2496" loading="lazy" decoding="async" alt="Singer in profile in front of an orange neon sign"></a>
+      <a class="ph" href="img/web/street-04b-852.webp" data-album="street" data-name="Street" style="--r:0.6677;--tone:#784345"><img src="img/web/street-04b-480.webp" srcset="img/web/street-04b-480.webp 480w, img/web/street-04b-852.webp 852w" sizes="(max-width: 700px) 50vw, 25vw" width="852" height="1276" loading="lazy" decoding="async" alt="Rider carrying a red flag with a white cross through the crowd"></a>
+      <a class="ph" href="img/web/orchestra-05a-850.webp" data-album="orchestra" data-name="Orchestra" style="--r:0.6661;--tone:#4c4a46"><img src="img/web/orchestra-05a-480.webp" srcset="img/web/orchestra-05a-480.webp 480w, img/web/orchestra-05a-850.webp 850w" sizes="(max-width: 700px) 50vw, 25vw" width="850" height="1276" loading="lazy" decoding="async" alt="Performer taking a deep bow in front of a dark audience"></a>
+      <a class="ph" href="img/web/live-09-1920.webp" data-album="live" data-name="Live music" style="--r:1.5000;--tone:#95ab98"><img src="img/web/live-09-480.webp" srcset="img/web/live-09-480.webp 480w, img/web/live-09-960.webp 960w, img/web/live-09-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 25vw" width="6000" height="4000" loading="lazy" decoding="async" alt="Two musicians rehearsing by the window of a bar"></a>
+<!-- /FOTOS -->
+        </div>
+      </section>
 
-        <!-- ALBUM: LIVE MUSIC -->
-        <article class="album" id="live">
-          <header class="album-head rv">
-            <h2>Live Music<sup data-count></sup></h2>
-            <p>Music is presence, rhythm and atmosphere. I document performances as they unfold, focusing on timing,
-              expression and the relationship between artists, audience and space. Whether in concert halls or live
-              venues, my goal is to translate the experience of being there into images that feel immediate and
-              authentic. I capture live shows as they happen, reacting quickly to shifting lights, spontaneous
-              interactions and the intensity of the stage. Each frame aims to preserve the raw connection between artist
-              and audience.</p>
-          </header>
-          <div class="grid">
-            <button class="wide rv"><img src="img/live/lfoto1.png" alt="Live Music 1" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto2.png" alt="Live Music 2" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto3.jpg" alt="Live Music 3" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto4.png" alt="Live Music 4" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto5.png" alt="Live Music 5" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto6.jpg" alt="Live Music 6" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto7.png" alt="Live Music 7" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto8.png" alt="Live Music 8" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto9.jpg" alt="Live Music 9" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto10.png" alt="Live Music 10" loading="lazy" /></button>
-            <button class="rv"><img src="img/live/lfoto11.jpg" alt="Live Music 11" loading="lazy" /></button>
+      <section class="board second" aria-label="Reel and about">
+        <div class="reel" id="reel">
+          <img src="img/web/live-08-960.webp" srcset="img/web/live-08-960.webp 960w, img/web/live-08-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 66vw" width="1920" height="1280" loading="lazy" alt="">
+          <button type="button" id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg>Play the reel</button>
+          <div class="ask" id="ask" hidden>
+            <p>The reel is hosted on Vimeo, which sets its own cookies.</p>
+            <button type="button" id="askYes">Load Vimeo</button>
           </div>
-        </article>
-
-        <!-- ALBUM: STREET -->
-        <article class="album" id="street">
-          <header class="album-head rv">
-            <h2>Street<sup data-count></sup></h2>
-            <p>Rooted in a documentary approach, capturing the real energy of each moment without interfering or
-              staging. Interested in what happens beyond the obvious — the gestures, the atmosphere, the in-between
-              frames that define a place. Street photography as a record of life unfolding, honest and immediate.</p>
-          </header>
-          <div class="grid">
-            <button class="wide rv"><img src="img/street/sfoto1.png" alt="Street 1" loading="lazy" /></button>
-            <button class="rv"><img src="img/street/sfoto2.png" alt="Street 2" loading="lazy" /></button>
-            <button class="rv"><img src="img/street/sfoto3.png" alt="Street 3" loading="lazy" /></button>
-            <button class="rv"><img src="img/street/sfoto4.png" alt="Street 4" loading="lazy" /></button>
-            <button class="rv"><img src="img/street/sFOTO5.png" alt="Street 5" loading="lazy" /></button>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK HISTORY -->
-  <section id="work">
-    <div class="head">
-      <div class="meta"><span>(04)</span><span>Since 2019</span></div>
-      <h2 class="display rv">W<span class="sw" data-l="o">O</span>rk History</h2>
-    </div>
-    <div class="row work">
-      <p class="label"><b>(04)</b>Work history</p>
-      <div class="work-col c1 rv">
-        <h3>Experience</h3>
-        <ul>
-          <li><span>Photographer</span><span>Since 2019</span></li>
-          <li><span>Live Music &amp; Events</span><span>Ongoing</span></li>
-          <li><span>Orchestra &amp; Ensembles</span><span>Ongoing</span></li>
-        </ul>
-      </div>
-      <div class="work-col c2 rv">
-        <h3>Select clients &amp; concerts</h3>
-        <ul>
-          <li><span>Joven Orquesta Sierra de Madrid</span></li>
-          <li><span>Orquesta Óspal</span></li>
-          <li><span>Orquesta Essentia</span></li>
-          <li><span>Walls</span></li>
-          <li><span>Carolina Durante</span></li>
-          <li><span>Deskuydo</span></li>
-          <li><span>Ángela Viamonte</span></li>
-          <li><span>Paula Román (La Voz Kids)</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <div class="head">
-      <div class="meta"><span>(05)</span><span>Get in touch</span></div>
-      <h2 class="display rv">C<span class="sw" data-l="o">O</span>ntact</h2>
-    </div>
-    <div class="row contact-body">
-      <p class="label"><b>(05)</b>Contact</p>
-      <p class="contact-lead rv">Let’s work together. Available for live music, concerts, orchestras and documentary
-        photography projects in Madrid and beyond.</p>
-      <div class="contact-info rv">
-        <div>
-          <span class="label">Get in touch:</span>
         </div>
-        <div>
-          <span>Email:</span>
-          <a class="u" href="mailto:contacto.samuelcobo@gmail.com">contacto.samuelcobo@gmail.com</a>
+        <figure class="portrait">
+          <img src="img/web/about-960.webp" srcset="img/web/about-480.webp 480w, img/web/about-960.webp 960w" sizes="(max-width: 700px) 100vw, 33vw" width="1599" height="1600" loading="lazy" alt="Samuel smiling by the sea at sunset with a camera in his hand">
+        </figure>
+        <div class="about" id="about">
+          <h2>I’m Samuel, a photographer in Madrid.</h2>
+          <p>I’ve been taking photos since 2019, mostly at concerts and with orchestras. I work the documentary way: I don’t stage anything and I don’t interrupt. I look for the gestures, the mood in the room and the frames in between.</p>
+          <p>With large ensembles I cover everything from the rehearsal to the concert, in very little light and without getting in anyone’s way.</p>
         </div>
-        <div>
-          <a class="u" href="https://instagram.com/samusanjacobo" target="_blank" rel="noopener">Instagram</a>
-          <a class="u" href="https://linktr.ee/samusanjacobo" target="_blank" rel="noopener">Linktree</a>
+        <div class="names">
+          <h2>Clients and concerts</h2>
+          <ul>
+            <li>Carolina Durante</li>
+            <li>Walls</li>
+            <li>Joven Orquesta Sierra de Madrid</li>
+            <li>Orquesta Óspal</li>
+            <li>Orquesta Essentia</li>
+            <li>Deskuydo</li>
+            <li>Ángela Viamonte</li>
+            <li>Paula Román (La Voz Kids)</li>
+            <li>Asociación Ayúdales Divirtiéndote (charity match, Artistas vs. Famosos)</li>
+          </ul>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <h2>Got a concert coming up?</h2>
+        <div>
+          <p>Tell me the date and the place. I work in Madrid and beyond.</p>
+          <a class="cta" href="mailto:contacto.samuelcobo@gmail.com?subject=Photos%20for%20a%20concert">Get in touch</a>
+          <p class="mail">contacto.samuelcobo@gmail.com</p>
+        </div>
+      </section>
+    </main>
+
     <footer>
-      <span>©<span id="year">2025</span> Samuel Cobo</span>
-      <span>Madrid, Spain</span>
-      <a class="u" href="#hero">Back to top ↑</a>
+      <p>© <span id="year">2026</span> Samuel Cobo</p>
+      <ul>
+        <li><a href="https://instagram.com/samusanjacobo" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://linktr.ee/samusanjacobo" target="_blank" rel="noopener">Linktree</a></li>
+        <li><a href="privacidad.html">Privacy</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><button type="button" id="cookieOpen">Cookie settings</button></li>
+      </ul>
     </footer>
-  </section>
-
-  <!-- LIGHTBOX -->
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <div class="lb-bar">
-      <span id="lbTitle"></span>
-      <button class="hov" id="lbClose" type="button">Close</button>
-    </div>
-    <div class="lb-stage">
-      <img id="lbImg" alt="" />
-      <button class="zone prev" id="lbPrevZone" type="button" aria-label="Previous image"></button>
-      <button class="zone next" id="lbNextZone" type="button" aria-label="Next image"></button>
-    </div>
-    <div class="lb-bar">
-      <span id="lbCount"></span>
-      <span><button class="hov" id="lbPrev" type="button">Prev</button> / <button class="hov" id="lbNext"
-          type="button">Next</button></span>
-    </div>
   </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+  <section class="cookies" id="cookies" aria-label="Cookie notice" hidden>
+    <p>This site sets no cookies of its own. The reel plays from Vimeo, which does. <a href="cookies.html">What it stores</a></p>
+    <div>
+      <button type="button" data-vimeo="no">Refuse</button>
+      <button type="button" data-vimeo="yes">Allow Vimeo</button>
+    </div>
+  </section>
 
-    // ── Mobile menu ──
-    const siteHeader = document.getElementById('siteHeader');
-    const menuBtn = document.getElementById('menuBtn');
-
-    // ── Light / dark switch ──
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const syncToggle = () => themeToggle.setAttribute('aria-checked', root.dataset.theme === 'dark');
-    syncToggle();
-    themeToggle.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.classList.add('theme-anim');
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch (e) { }
-      syncToggle();
-      setTimeout(() => root.classList.remove('theme-anim'), 700);
-    });
-    function setMenu(isOpen) {
-      siteHeader.classList.toggle('menu-open', isOpen);
-      menuBtn.textContent = isOpen ? 'Close' : 'Menu';
-      menuBtn.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    }
-    menuBtn.addEventListener('click', () => setMenu(!siteHeader.classList.contains('menu-open')));
-    document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-    // ── Album counts ──
-    const pad = n => String(n).padStart(2, '0');
-    document.querySelectorAll('.album').forEach(album => {
-      album.querySelector('[data-count]').textContent = `(${pad(album.querySelectorAll('.grid img').length)})`;
-    });
-
-    // ── Reveal on scroll ──
-    const revealObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.rv').forEach(el => revealObs.observe(el));
-
-    // ── Active album in index ──
-    const indexLinks = document.querySelectorAll('.index a');
-    const albumObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          indexLinks.forEach(a => a.classList.toggle('is-active', a.dataset.for === e.target.id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('.album').forEach(a => albumObs.observe(a));
-    indexLinks[0]?.classList.add('is-active');
-
-    // ── Hero parallax ──
-    const heroImg = document.getElementById('heroImg');
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let ticking = false;
-      const parallax = () => {
-        const r = heroImg.parentElement.getBoundingClientRect();
-        if (r.bottom > 0) heroImg.style.transform = `translateY(${-r.top * 0.12 - r.height * 0.1}px)`;
-        ticking = false;
-      };
-      window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
-      }, { passive: true });
-      parallax();
-    }
-
-    // ── Lightbox ──
-    const lb = document.getElementById('lb');
-    const lbImg = document.getElementById('lbImg');
-    const lbTitle = document.getElementById('lbTitle');
-    const lbCount = document.getElementById('lbCount');
-    let lbList = [], lbIdx = 0;
-
-    function lbShow() {
-      const item = lbList[lbIdx];
-      lbImg.style.opacity = 0;
-      const pre = new Image();
-      pre.onload = pre.onerror = () => { lbImg.src = item.src; lbImg.alt = item.alt; lbImg.style.opacity = 1; };
-      pre.src = item.src;
-      lbCount.textContent = `${pad(lbIdx + 1)} / ${pad(lbList.length)}`;
-    }
-    function lbOpen(grid, i) {
-      lbList = Array.from(grid.querySelectorAll('img'));
-      lbTitle.textContent = grid.closest('.album').querySelector('h2').firstChild.textContent.trim();
-      lbIdx = i;
-      lbShow();
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function lbClose() {
-      lb.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    const lbStep = d => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbShow(); };
-
-    document.querySelectorAll('.grid').forEach(grid => {
-      grid.querySelectorAll('button').forEach((btn, i) => btn.addEventListener('click', () => lbOpen(grid, i)));
-    });
-    document.getElementById('lbClose').addEventListener('click', lbClose);
-    ['lbPrev', 'lbPrevZone'].forEach(id => document.getElementById(id).addEventListener('click', () => lbStep(-1)));
-    ['lbNext', 'lbNextZone'].forEach(id => document.getElementById(id).addEventListener('click', () => lbStep(1)));
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') lbClose();
-      if (e.key === 'ArrowLeft') lbStep(-1);
-      if (e.key === 'ArrowRight') lbStep(1);
-    });
-    let touchX = 0;
-    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', e => {
-      const d = touchX - e.changedTouches[0].clientX;
-      if (Math.abs(d) > 50) lbStep(d > 0 ? 1 : -1);
-    });
-  </script>
+  <dialog class="lb" id="lb" aria-label="Photo viewer">
+    <div class="lb-bar">
+      <p id="lbName"></p>
+      <button type="button" id="lbClose">Close</button>
+    </div>
+    <div class="lb-stage" id="lbStage"><div class="lb-box" id="lbBox"><img id="lbImg" alt="" draggable="false"></div></div>
+    <div class="lb-bar">
+      <button type="button" id="lbPrev">Previous</button>
+      <p id="lbCount" aria-live="polite"></p>
+      <button type="button" id="lbNext">Next</button>
+    </div>
+    <div class="progress" id="lbProgress" aria-hidden="true"></div>
+  </dialog>
 </body>
-
 </html>

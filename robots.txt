@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samusanjacobo.github.io/portfolio/sitemap.xml
